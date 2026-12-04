@@ -172,34 +172,25 @@
 <div class="scanlines fixed inset-0 z-40 opacity-40"></div>
 <!-- SHARED COMPONENT: TopNavBar (Pill Floating Shell) -->
 <header class="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl rounded-full z-50 bg-surface-container shadow-md outline outline-1 outline-outline-variant/30 backdrop-blur-md">
-<div class="flex justify-between items-center px-6 py-3 w-full">
+<div class="flex justify-between items-center px-6 py-3 w-full gap-4">
 <!-- Brand Logo -->
-<a id="brand-logo" class="flex items-center gap-2 group cursor-pointer" href="#" title="Scroll to Top">
-<span class="w-3 h-3 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#ffc665]"></span>
-<span class="text-title-lg font-title-lg font-bold text-primary tracking-tight">GAJULA NUHITA</span>
-<span class="text-label-sm font-label-sm px-1.5 py-0.5 rounded bg-surface-variant text-on-surface-variant ml-1">// 2028</span>
+<a id="brand-logo" class="flex items-center gap-2 group cursor-pointer whitespace-nowrap shrink-0" href="#home" aria-label="Gajula Nuhita — Back to Top" title="Back to Home">
+<span class="w-3 h-3 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#ffc665] shrink-0"></span>
+<span class="text-title-lg font-title-lg font-bold text-primary tracking-tight whitespace-nowrap">GAJULA NUHITA</span>
 </a>
-<!-- Desktop Navigation Links -->
-<nav id="desktop-nav" class="hidden lg:flex items-center gap-3 text-[13px]">
-<a class="nav-link text-primary font-bold border-b-2 border-primary pb-0.5 font-label-md transition-all duration-150 cursor-pointer" href="#home">Home</a>
-<a class="nav-link text-on-surface-variant font-label-md hover:text-primary transition-all duration-150 cursor-pointer" href="#about">About</a>
-<a class="nav-link text-on-surface-variant font-label-md hover:text-primary transition-all duration-150 cursor-pointer" href="#projects">Projects</a>
-<a class="nav-link text-on-surface-variant font-label-md hover:text-primary transition-all duration-150 cursor-pointer" href="#research">Research</a>
-<a class="nav-link text-on-surface-variant font-label-md hover:text-primary transition-all duration-150 cursor-pointer" href="#skills">Skills</a>
-<a class="nav-link text-on-surface-variant font-label-md hover:text-primary transition-all duration-150 cursor-pointer" href="#education">Education</a>
-<a class="nav-link text-on-surface-variant font-label-md hover:text-primary transition-all duration-150 cursor-pointer" href="#certs">Certifications</a>
-<a class="nav-link text-on-surface-variant font-label-md hover:text-primary transition-all duration-150 cursor-pointer" href="#resume">Resume</a>
-<a class="nav-link text-on-surface-variant font-label-md hover:text-primary transition-all duration-150 cursor-pointer" href="#contact">Contact</a>
+<!-- Desktop Navigation Links (4 core links) -->
+<nav id="desktop-nav" aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-[0.9rem]">
+<a class="nav-link text-on-surface opacity-75 hover:opacity-100 hover:text-primary font-label-md transition-all duration-150 cursor-pointer whitespace-nowrap" href="#about">About</a>
+<a class="nav-link text-on-surface opacity-75 hover:opacity-100 hover:text-primary font-label-md transition-all duration-150 cursor-pointer whitespace-nowrap" href="#projects">Projects</a>
+<a class="nav-link text-on-surface opacity-75 hover:opacity-100 hover:text-primary font-label-md transition-all duration-150 cursor-pointer whitespace-nowrap" href="#research">Research</a>
+<a class="nav-link text-on-surface opacity-75 hover:opacity-100 hover:text-primary font-label-md transition-all duration-150 cursor-pointer whitespace-nowrap" href="#contact">Contact</a>
 </nav>
 <!-- Trailing Action Cluster -->
-<div class="flex items-center gap-3">
-<button id="btn-terminal" aria-label="Open Terminal" class="hidden sm:flex p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors duration-150 active:translate-y-0.5 cursor-pointer" type="button" title="Interactive Terminal (>_)">
-<span class="material-symbols-outlined text-[18px]">terminal</span>
-</button>
-<button id="btn-palette" aria-label="Toggle Theme Palette" class="hidden sm:flex p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors duration-150 active:translate-y-0.5 cursor-pointer" type="button" title="Switch Color Palette">
+<div class="flex items-center gap-3 shrink-0">
+<button id="btn-palette" aria-label="Switch Theme Palette" class="flex p-2 rounded-full text-on-surface-variant opacity-80 hover:opacity-100 hover:text-primary hover:bg-surface-variant transition-all duration-150 active:translate-y-0.5 cursor-pointer" type="button" title="Switch Color Palette">
 <span class="material-symbols-outlined text-[18px]">palette</span>
 </button>
-<button id="btn-resume" class="flex items-center gap-1.5 bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full text-label-md font-label-md font-bold clay-pill active:translate-y-0.5 active:scale-95 transition-all cursor-pointer" type="button" title="View / Print Resume Dossier">
+<button id="btn-resume" aria-label="Open Resume PDF Dossier" class="flex items-center gap-1.5 bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full text-label-md font-label-md font-bold clay-pill active:translate-y-0.5 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0" type="button" title="View / Print Resume Dossier">
 <span class="material-symbols-outlined text-[16px]">download</span>
 <span>Resume.pdf</span>
 </button>
@@ -268,13 +259,22 @@
 <h1 class="text-display-lg-mobile sm:text-display-lg font-display-lg text-on-surface tracking-tight leading-none">
 GAJULA <span class="text-primary italic font-serif">NUHITA</span>
 </h1>
+<div class="flex flex-wrap items-center gap-2.5 pt-1">
 <div class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full text-title-md font-title-md font-bold clay-pill">
 <span class="material-symbols-outlined text-[18px]">analytics</span>
 <span>DATA SCIENCE ENTHUSIAST</span>
 </div>
+<div class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full text-title-md font-title-md font-bold clay-pill">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span>QUANTUM COMPUTING ENTHUSIAST</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3">
 <p class="text-title-lg font-title-lg text-primary font-semibold tracking-wide">
-Tech Enthusiast · Quantum Computing Enthusiast
+Tech Enthusiast
 </p>
+<span class="font-mono text-xs text-on-surface-variant/70 tracking-widest">// 2028</span>
+</div>
 </div>
 <!-- Tagline Callout Box -->
 <div class="bg-surface-container-low p-5 rounded-md clay-sunken border border-outline-variant/30 text-on-surface-variant font-body-lg text-body-lg leading-relaxed italic">
@@ -418,7 +418,7 @@ Tech Enthusiast · Quantum Computing Enthusiast
       <p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Full-stack data architectures, real-time collaboration, and applied machine learning systems.</p>
     </div>
     <div class="flex items-center gap-2">
-      <span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full border border-outline-variant/30">4 SYSTEMS SHIPPED</span>
+      <span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full border border-outline-variant/30">5 SYSTEMS SHIPPED</span>
     </div>
   </div>
 
@@ -483,8 +483,8 @@ Tech Enthusiast · Quantum Computing Enthusiast
     </div>
   </div>
 
-  <!-- TRIO PROJECT GRID CARDS -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <!-- PROJECT GRID CARDS -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <!-- CARD 1: BrewSpare (TCS Hackathon) -->
     <div class="bg-surface-container p-6 rounded-lg clay-surface border border-outline-variant/30 flex flex-col justify-between relative group hover:-translate-y-1 transition-transform duration-200">
       <div class="absolute -top-3 right-6 w-6 h-6 rounded-full chrome-hardware flex items-center justify-center shadow">
@@ -574,7 +574,42 @@ Tech Enthusiast · Quantum Computing Enthusiast
           <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
         </a>
       </div>
-    </div></div>
+    </div>
+
+    <!-- CARD 4: VIC Overseas Website -->
+    <div class="bg-surface-container p-6 rounded-lg clay-surface border border-outline-variant/30 flex flex-col justify-between relative group hover:-translate-y-1 transition-transform duration-200">
+      <div class="absolute -top-3 right-6 w-6 h-6 rounded-full chrome-hardware flex items-center justify-center shadow">
+        <div class="w-2.5 h-2.5 rounded-full bg-surface-container"></div>
+      </div>
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]">public</span>
+          <span class="text-label-sm font-label-sm text-primary tracking-wider uppercase">CLIENT WEB PLATFORM // SEO</span>
+        </div>
+        <h4 class="text-title-lg font-title-lg text-on-surface font-bold">VIC Overseas Website</h4>
+        <p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+          Responsive, SEO-ready study abroad consultancy web platform built for VIC Overseas (Secunderabad). Features 6 country detail routes, 8-stage application journey, exams &amp; scholarships portals, smooth Lenis/Framer Motion animations, and WhatsApp-prefilled lead enquiry workflows.
+        </p>
+        <div class="flex flex-wrap gap-1.5 pt-2">
+          <span class="bg-surface-container-high text-on-surface text-label-sm font-label-sm px-2.5 py-1 rounded-full border border-outline-variant/30">React</span>
+          <span class="bg-surface-container-high text-on-surface text-label-sm font-label-sm px-2.5 py-1 rounded-full border border-outline-variant/30">Vite</span>
+          <span class="bg-surface-container-high text-on-surface text-label-sm font-label-sm px-2.5 py-1 rounded-full border border-outline-variant/30">Tailwind CSS</span>
+          <span class="bg-surface-container-high text-on-surface text-label-sm font-label-sm px-2.5 py-1 rounded-full border border-outline-variant/30">Framer Motion</span>
+          <span class="bg-surface-container-high text-on-surface text-label-sm font-label-sm px-2.5 py-1 rounded-full border border-outline-variant/30">React Router</span>
+        </div>
+      </div>
+      <div class="pt-6 flex items-center justify-between border-t border-outline-variant/20 mt-4 gap-3">
+        <a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://vic-website-pi.vercel.app" target="_blank" rel="noopener noreferrer">
+          <span>Live Site</span>
+          <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+        </a>
+        <a class="text-label-md font-label-md text-primary hover:underline flex items-center gap-1" href="https://github.com/nuhita-netizen/VIC-Website" target="_blank" rel="noopener noreferrer">
+          <span>View Source</span>
+          <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 04: RESEARCH & PUBLICATIONS SECTION -->
@@ -1108,6 +1143,12 @@ Tech Enthusiast · Quantum Computing Enthusiast
 <p class="text-body-sm font-body-sm text-on-surface-variant">
         Gajula Nuhita • Computer Science &amp; Engineering, JNTU Hyderabad
       </p>
+<div class="pt-1 flex items-center justify-center gap-4 text-xs font-mono">
+<button id="btn-footer-terminal" type="button" onclick="openTerminal()" aria-label="Open Interactive Terminal" title="Open Interactive Terminal (Ctrl+K / Cmd+K)" class="inline-flex items-center gap-1.5 text-on-surface-variant/80 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[15px]">terminal</span>
+<span>Terminal (Ctrl+K)</span>
+</button>
+</div>
 </footer>
 </main>
 <!-- SHARED COMPONENT: BottomNavBar (Fixed Label & Icon Nav Cluster) -->
@@ -1234,7 +1275,6 @@ Tech Enthusiast · Quantum Computing Enthusiast
           <p class="mt-0.5">Two-sample independent t-test (t = 16.84, p &lt; 0.0001), 5 regression model architectures benchmarking (R² &amp; RMSE), residual diagnostics, and automated reporting.</p>
         </div>
         <div class="bg-surface-container-high p-3 rounded-lg border border-outline-variant/30">
-                  <div class="bg-surface-container-high p-3 rounded-lg border border-outline-variant/30">
           <p class="font-bold text-on-surface">2. BrewSpare (TCS Hackathon — Brewery Maintenance &amp; Parts Planning)</p>
           <p class="mt-0.5">Local-first decision-support platform connecting machine sensor telemetry, maintenance risk logic, deterministic demand forecasting, and inventory scenario simulations. Built with Next.js, React, FastAPI, SQLAlchemy, and TypeScript.</p>
         </div>
@@ -1245,6 +1285,10 @@ Tech Enthusiast · Quantum Computing Enthusiast
         <div class="bg-surface-container-high p-3 rounded-lg border border-outline-variant/30">
           <p class="font-bold text-on-surface">4. BenefitBuddy (Civic Intelligence &amp; Eligibility Engine)</p>
           <p class="mt-0.5">AI-powered civic scheme eligibility matching with XGBoost/Gemini, automated document verification, and multilingual voice access.</p>
+        </div>
+        <div class="bg-surface-container-high p-3 rounded-lg border border-outline-variant/30">
+          <p class="font-bold text-on-surface">5. VIC Overseas Website (Study Abroad Consultancy Platform)</p>
+          <p class="mt-0.5">Responsive, SEO-ready web application with 6 country routes, exams/scholarships portals, Framer Motion animations, and WhatsApp-prefilled lead capture built with React, Vite, and Tailwind CSS.</p>
         </div>
       </div>
     </div>
@@ -1293,39 +1337,66 @@ Tech Enthusiast · Quantum Computing Enthusiast
     if (brandLogo) {
       brandLogo.addEventListener('click', (e) => {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (navLinks.length > 0) setActiveNav(navLinks[0]);
+        const homeEl = document.querySelector('#home');
+        if (homeEl) {
+          homeEl.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        clearActiveNav();
+      });
+    }
+
+    function clearActiveNav() {
+      navLinks.forEach(link => {
+        link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-0.5', 'opacity-100');
+        link.classList.add('text-on-surface', 'opacity-75');
       });
     }
 
     function setActiveNav(activeLink) {
-      navLinks.forEach(link => {
-        link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-0.5');
-        link.classList.add('text-on-surface-variant');
-      });
-      activeLink.classList.remove('text-on-surface-variant');
-      activeLink.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-0.5');
+      clearActiveNav();
+      if (activeLink) {
+        activeLink.classList.remove('text-on-surface', 'opacity-75');
+        activeLink.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-0.5', 'opacity-100');
+      }
     }
 
-    // ScrollSpy to update active link on scroll
-    const sections = ['#home', '#about', '#projects', '#research', '#skills', '#education', '#certs', '#resume', '#contact'];
+    // ScrollSpy to update active link on scroll (Skills, Education, Certifications grouped under About)
+    const sectionToNav = {
+      '#home': null,
+      '#about': '#about',
+      '#projects': '#projects',
+      '#research': '#research',
+      '#skills': '#about',
+      '#education': '#about',
+      '#certs': '#about',
+      '#resume': '#about',
+      '#contact': '#contact'
+    };
+    const sections = Object.keys(sectionToNav);
     window.addEventListener('scroll', () => {
       let currentSection = '';
       sections.forEach(secId => {
         const el = document.querySelector(secId);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 100) {
+          if (rect.top <= 220 && rect.bottom >= 100) {
             currentSection = secId;
           }
         }
       });
       if (currentSection) {
-        navLinks.forEach(link => {
-          if (link.getAttribute('href') === currentSection) {
-            setActiveNav(link);
-          }
-        });
+        const mappedHref = sectionToNav[currentSection];
+        if (!mappedHref) {
+          clearActiveNav();
+        } else {
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === mappedHref) {
+              setActiveNav(link);
+            }
+          });
+        }
       }
     });
 
@@ -1373,7 +1444,7 @@ Tech Enthusiast · Quantum Computing Enthusiast
         case 'help':
           respLine.innerHTML = `
             <p class="text-primary font-bold">AVAILABLE COMMANDS:</p>
-            <p>• <span class="text-primary font-bold">projects</span>: List all 3 capstones & engineering platforms</p>
+            <p>• <span class="text-primary font-bold">projects</span>: List all 5 projects &amp; engineering platforms</p>
             <p>• <span class="text-primary font-bold">stats</span>: View hypothesis testing metrics & model benchmarks</p>
             <p>• <span class="text-primary font-bold">skills</span>: Output data science and full-stack technical stack</p>
             <p>• <span class="text-primary font-bold">about</span>: View candidate dossier and academic background</p>
@@ -1401,6 +1472,7 @@ Tech Enthusiast · Quantum Computing Enthusiast
             <p>2. <span class="text-on-surface font-bold">BrewSpare (TCS Hackathon)</span> — Predictive Maintenance &amp; Spare-Parts Logistics | <a href="https://github.com/nuhita-netizen/BrewSpare-hack" target="_blank" class="text-primary underline">github.com/.../BrewSpare-hack</a></p>
             <p>3. <span class="text-on-surface font-bold">GrindRoom</span> — WebSockets Pomodoro Synchronization | <a href="https://github.com/nuhita-netizen/Studybuddy" target="_blank" class="text-primary underline">github.com/.../Studybuddy</a></p>
             <p>4. <span class="text-on-surface font-bold">BenefitBuddy</span> — Civic Scheme Eligibility &amp; NLP | <a href="https://github.com/nuhita-netizen" target="_blank" class="text-primary underline">github.com/nuhita-netizen</a></p>
+            <p>5. <span class="text-on-surface font-bold">VIC Overseas Website</span> — Responsive Study Abroad Platform (React/Vite/SEO) | <a href="https://github.com/nuhita-netizen/VIC-Website" target="_blank" class="text-primary underline">github.com/.../VIC-Website</a></p>
           `;
           break;
         case 'stats':
@@ -1536,13 +1608,22 @@ Tech Enthusiast · Quantum Computing Enthusiast
       });
     }
 
-    // Global keyboard shortcuts (Esc closes modals, Ctrl+K or ~ opens terminal)
+    // Global keyboard shortcuts (Esc closes modals, Ctrl+K / Cmd+K or ` opens terminal)
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeTerminal();
         closeResumeModal();
       }
-      if ((e.ctrlKey && e.key === 'k') || e.key === '`') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (terminalModal && !terminalModal.classList.contains('hidden')) {
+          closeTerminal();
+        } else {
+          openTerminal();
+        }
+      } else if (e.key === '`') {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         e.preventDefault();
         if (terminalModal && !terminalModal.classList.contains('hidden')) {
           closeTerminal();
