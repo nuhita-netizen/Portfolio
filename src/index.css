@@ -1,21 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #2563EB;
-  --color-accent: #0891B2;
-  --font-sans: "Inter", "sans-serif";
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
   }
+
   body {
-    @apply bg-gray-50 text-gray-900 font-sans antialiased transition-colors duration-300;
+    background-color: #f6f4ef;
+    color: #2c2623;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 }
 
-.dark body {
-  @apply bg-gray-900 text-gray-50;
+/* Warm ivory architectural square grid canvas (no blue, no black) */
+.editorial-grid-bg {
+  background-color: #f6f4ef;
+  background-image:
+    linear-gradient(to right, rgba(44, 38, 35, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(44, 38, 35, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Crisp porcelain & champagne stone card surfaces */
+.matte-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f3 100%);
+  border: 1px solid rgba(44, 38, 35, 0.12);
+  box-shadow: 0 14px 36px -14px rgba(44, 38, 35, 0.12);
+}
+
+.matte-subpanel {
+  background: #f3efe6;
+  border: 1px solid rgba(44, 38, 35, 0.1);
+}
+
+/* Nav active Forest Pine boxed tab */
+.nav-box-active {
+  background: linear-gradient(180deg, #215b49 0%, #1b4d3e 100%);
+  border: 1px solid #163e32;
+  color: #f7f5ef;
+  box-shadow: 0 6px 16px -4px rgba(27, 77, 62, 0.28);
 }

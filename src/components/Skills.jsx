@@ -1,136 +1,218 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Code2, Cpu, Server, Layout, Wrench, Lightbulb } from 'lucide-react';
+import { useState } from "react";
+import { Terminal, BarChart3, Globe, Wrench, Cpu } from "lucide-react";
+
+// Every skill is tied to the projects where it was actually used (from the resume).
+const PROJECTS = ["Roomora", "VIC Overseas", "Happiness Report", "GrindRoom"];
+
+const GROUPS = [
+  {
+    icon: Terminal,
+    title: "Languages",
+    note: "What I write day to day",
+    skills: [
+      { name: "Python", used: ["Happiness Report"] },
+      { name: "TypeScript", used: ["Roomora", "VIC Overseas"] },
+      { name: "JavaScript", used: ["Roomora", "VIC Overseas", "GrindRoom"] },
+      { name: "HTML / CSS", used: ["VIC Overseas"] },
+    ],
+  },
+  {
+    icon: BarChart3,
+    title: "Data & ML",
+    note: "From raw CSVs to tested conclusions",
+    skills: [
+      { name: "Pandas", used: ["Happiness Report"] },
+      { name: "Scikit-Learn", used: ["Happiness Report"] },
+      { name: "Matplotlib / Seaborn", used: ["Happiness Report"] },
+      { name: "Hypothesis testing", used: ["Happiness Report"] },
+    ],
+  },
+  {
+    icon: Globe,
+    title: "Web & Backend",
+    note: "Interfaces, servers and real-time sync",
+    skills: [
+      { name: "React", used: ["Roomora", "VIC Overseas"] },
+      { name: "Tailwind CSS", used: ["VIC Overseas"] },
+      { name: "Node.js / Express", used: ["Roomora", "VIC Overseas", "GrindRoom"] },
+      { name: "PostgreSQL", used: ["Roomora"] },
+      { name: "Socket.IO", used: ["Roomora", "GrindRoom"] },
+    ],
+  },
+  {
+    icon: Wrench,
+    title: "APIs & Tools",
+    note: "Integrations and shipping",
+    skills: [
+      { name: "Gemini API", used: ["Roomora"] },
+      { name: "fal.ai", used: ["Roomora"] },
+      { name: "Git / GitHub", used: PROJECTS },
+      { name: "Vite", used: ["VIC Overseas"] },
+      { name: "Nodemailer", used: ["VIC Overseas"] },
+      { name: "Railway", used: ["GrindRoom"] },
+      { name: "Vercel", used: ["VIC Overseas"] },
+    ],
+  },
+];
+
+const LEARNING = ["Qiskit (IBM)", "IQM Quantum School"];
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      title: "Programming Languages",
-      icon: <Code2 size={24} />,
-      skills: "Python, C, C++",
-      details: [
-        "Strong foundation in object-oriented and procedural programming",
-        "Proficient in data structures and algorithms"
-      ]
-    },
-    {
-      title: "AI/ML & Computer Vision",
-      icon: <Cpu size={24} />,
-      skills: "YOLOv8, Computer Vision, Object Detection",
-      details: [
-        "Custom ML model development",
-        "Image processing and spatial analysis",
-        "Model inference and optimization"
-      ]
-    },
-    {
-      title: "Backend Development",
-      icon: <Server size={24} />,
-      skills: "Node.js, Express.js, FastAPI",
-      details: [
-        "REST API design and development",
-        "System architecture and scalability",
-        "High-performance API optimization"
-      ]
-    },
-    {
-      title: "Frontend & Real-Time",
-      icon: <Layout size={24} />,
-      skills: "HTML/CSS/JavaScript, Socket.IO, WebSocket",
-      details: [
-        "Responsive UI/UX design",
-        "Real-time event-driven systems",
-        "Frontend frameworks and libraries"
-      ]
-    },
-    {
-      title: "Tools & Deployment",
-      icon: <Wrench size={24} />,
-      skills: "Git, Railway, Tableau",
-      details: [
-        "Version control and collaboration",
-        "Cloud deployment and DevOps basics",
-        "Data visualization"
-      ]
-    },
-    {
-      title: "Core Competencies",
-      icon: <Lightbulb size={24} />,
-      skills: "Problem Solving, Analytical Thinking",
-      details: [
-        "Algorithm design and optimization",
-        "System architecture thinking",
-        "Leadership and project management"
-      ]
-    }
-  ];
+  const [project, setProject] = useState(null);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5
-      }
-    }
-  };
+  const toggle = (p) => setProject((cur) => (cur === p ? null : p));
+  const isLit = (skill) => !project || skill.used.includes(project);
+  const totalSkills = GROUPS.reduce((sum, g) => sum + g.skills.length, 0);
+  const litSkillsCount = GROUPS.reduce(
+    (sum, g) => sum + g.skills.filter((s) => isLit(s)).length,
+    0
+  );
 
   return (
-    <section id="skills" className="py-24 bg-white dark:bg-gray-900 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Technical Skills</h2>
-          <div className="w-16 h-1 bg-primary mx-auto rounded-full"></div>
-        </motion.div>
-
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {skillCategories.map((category, idx) => (
-            <motion.div 
-              key={idx}
-              variants={itemVariants}
-              className="group bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 hover:shadow-xl hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300"
+    <section
+      id="skills"
+      className="py-12 sm:py-16 scroll-mt-16"
+      aria-labelledby="skills-title"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Editorial Header + Filter Bar */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#2c2623]/12 gsap-reveal">
+          <div>
+            <h2
+              id="skills-title"
+              className="text-xs font-semibold uppercase tracking-[0.26em] text-[#2c2623]"
             >
-              <div className="w-12 h-12 rounded-xl bg-white dark:bg-gray-900 text-primary flex items-center justify-center shadow-sm mb-6 group-hover:scale-110 transition-transform duration-300">
-                {category.icon}
+              Technical Skills
+            </h2>
+            <div className="w-7 h-[2px] bg-[#1b4d3e] mt-3" />
+            <p className="mt-4 max-w-lg text-sm text-[#5c534b]">
+              {project
+                ? `Showing ${litSkillsCount} of ${totalSkills} tools verified directly in ${project}.`
+                : "Everything here comes from something I built. Pick a project to see the tools behind it."}
+            </p>
+          </div>
+
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Filter skills by project"
+          >
+            {PROJECTS.map((p) => {
+              const active = project === p;
+              return (
+                <button
+                  key={p}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => toggle(p)}
+                  className={
+                    "rounded-md px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all cursor-pointer " +
+                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e] " +
+                    (active
+                      ? "nav-box-active"
+                      : "border border-[#2c2623]/15 bg-white text-[#5c534b] hover:text-[#1b4d3e] hover:border-[#1b4d3e]/40")
+                  }
+                >
+                  {p}
+                </button>
+              );
+            })}
+            {project && (
+              <button
+                type="button"
+                onClick={() => setProject(null)}
+                className="px-2 text-xs font-semibold text-[#1b4d3e] hover:underline underline-offset-4 cursor-pointer"
+              >
+                Show all skills
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Hairline-divided 2-column Editorial Toolkit */}
+        <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x md:divide-[#2c2623]/12 border-b border-[#2c2623]/12">
+          {GROUPS.map((g, idx) => {
+            const Icon = g.icon;
+            const isTopRow = idx < 2;
+            return (
+              <div
+                key={g.title}
+                className={
+                  "gsap-reveal py-8 " +
+                  (idx % 2 === 0 ? "md:pr-10" : "md:pl-10") +
+                  (isTopRow ? " border-b border-[#2c2623]/12" : "")
+                }
+              >
+                <div className="flex items-center gap-3 mb-5">
+                  <span className="w-8 h-8 rounded-full border border-[#2c2623]/15 bg-white flex items-center justify-center text-[#1b4d3e]">
+                    <Icon size={15} />
+                  </span>
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#2c2623]">
+                      {g.title}
+                    </h3>
+                    <p className="text-[11px] text-[#7c7268]">{g.note}</p>
+                  </div>
+                </div>
+
+                <ul className="space-y-3">
+                  {g.skills.map((s) => {
+                    const lit = isLit(s);
+                    return (
+                      <li
+                        key={s.name}
+                        className={
+                          "flex items-center justify-between gap-4 transition-opacity duration-200 motion-reduce:transition-none " +
+                          (lit ? "opacity-100" : "opacity-30")
+                        }
+                      >
+                        <span className="text-xs uppercase tracking-[0.12em] font-medium text-[#2c2623]">
+                          {s.name}
+                        </span>
+                        <div className="flex-1 max-w-[140px] h-[2px] bg-[#2c2623]/10 overflow-hidden">
+                          <div
+                            className={
+                              "h-full transition-all duration-300 " +
+                              (lit ? "w-full bg-[#1b4d3e]" : "w-1/4 bg-[#a89f94]")
+                            }
+                          />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-              
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{category.title}</h3>
-              <p className="text-sm font-semibold text-accent mb-4">{category.skills}</p>
-              
-              <ul className="space-y-2">
-                {category.details.map((detail, i) => (
-                  <li key={i} className="text-gray-600 dark:text-gray-400 text-sm flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600 mt-1.5 flex-shrink-0"></span>
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Currently learning row */}
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 gsap-reveal">
+          <div className="flex items-start gap-3">
+            <span className="w-8 h-8 rounded-full border border-[#1b4d3e]/25 bg-[#e6efe9] flex items-center justify-center text-[#1b4d3e] shrink-0">
+              <Cpu size={15} />
+            </span>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#2c2623]">
+                Currently learning: quantum computing
+              </h3>
+              <p className="mt-0.5 text-xs text-[#6b6259]">
+                Coursework so far, no shipped projects yet.
+              </p>
+            </div>
+          </div>
+
+          <ul className="flex flex-wrap gap-2">
+            {LEARNING.map((l) => (
+              <li
+                key={l}
+                className="rounded border border-[#1b4d3e]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#1b4d3e]"
+              >
+                {l}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

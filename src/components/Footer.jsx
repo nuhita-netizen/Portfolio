@@ -1,15 +1,35 @@
 import React from 'react';
-import { Heart } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-50 dark:bg-gray-950 py-8 border-t border-gray-200 dark:border-gray-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="text-gray-600 dark:text-gray-400 text-sm font-medium">
-          &copy; {new Date().getFullYear()} Gajula Nuhita. All rights reserved.
+    <footer className="py-10 border-t border-[#2c2623]/10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-wide text-[#7c7268]">
+        <div>
+          GAJULA NUHITA · COMPUTER SCIENCE &amp; ENGINEERING, JNTU HYDERABAD (CLASS OF 2028)
         </div>
-        <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 font-medium">
-          Designed & Built with <Heart size={14} className="text-red-500 mx-1 animate-pulse" /> by Gajula Nuhita
+        <div className="flex items-center gap-5 font-medium text-[#5c534b]">
+          <a
+            href="https://github.com/nuhita-netizen"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#1b4d3e] transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/gajula-nuhita-89653633a/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#1b4d3e] transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="mailto:nuhitag6@gmail.com"
+            className="hover:text-[#1b4d3e] transition-colors"
+          >
+            Email
+          </a>
         </div>
       </div>
     </footer>
