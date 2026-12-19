@@ -48,7 +48,7 @@ export default function Hero({ onSelectProject }) {
             <div className="flex items-center justify-between text-[#5c534b] px-1 pb-2">
               <ArrowDownRight size={15} strokeWidth={1.8} />
               <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#5c534b]">
-                B.Tech CSE Portfolio · 2028
+                B.Tech CSE Portfolio · 2029
               </span>
             </div>
 
@@ -105,8 +105,8 @@ export default function Hero({ onSelectProject }) {
                   <ArrowUpRight size={14} />
                 </a>
                 <a
-                  href="/Gajula_Nuhita_Resume.pdf"
-                  download="Gajula_Nuhita_Resume.pdf"
+                  href="/Gajula.Nuhita_Resume.pdf"
+                  download="Gajula.Nuhita_Resume.pdf"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-[#f7f5ef]/35 bg-[#f7f5ef]/10 text-[#f7f5ef] hover:bg-[#f7f5ef]/20 transition-colors"
                 >
                   <Download size={14} />
@@ -129,7 +129,7 @@ export default function Hero({ onSelectProject }) {
                   LinkedIn
                 </a>
               </div>
-              <span className="text-xs font-semibold text-[#e6efe9] tracking-wider">CLASS OF 2028</span>
+              <span className="text-xs font-semibold text-[#e6efe9] tracking-wider">CLASS OF 2029</span>
             </div>
           </div>
 
@@ -180,7 +180,7 @@ export default function Hero({ onSelectProject }) {
         <div>
           <span className="text-[#2c2623] font-semibold">GAJULA NUHITA</span>
           <span className="mx-2 text-[#a89f94]">|</span>
-          <span>B.TECH CSE · JNTU HYDERABAD · 2028</span>
+          <span>B.TECH CSE · JNTU HYDERABAD · 2029</span>
         </div>
         <a
           href="#about"

@@ -31,7 +31,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               Gajula Nuhita
             </h2>
             <p className="text-sm text-[#1b4d3e] font-semibold mt-0.5">
-              B.Tech CSE · JNTU Hyderabad · Class of 2028
+              B.Tech CSE · JNTU Hyderabad · Class of 2029
             </p>
             <p className="text-xs text-[#7c7268] mt-1">
               nuhitag6@gmail.com · github.com/nuhita-netizen · linkedin.com/in/gajula-nuhita-89653633a
@@ -55,7 +55,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             <p className="font-semibold text-[#2c2623]">
               Jawaharlal Nehru Technological University (JNTU), Hyderabad
             </p>
-            <p className="text-[#5c534b]">B.Tech in Computer Science &amp; Engineering (Graduation Year: 2028)</p>
+            <p className="text-[#5c534b]">B.Tech in Computer Science &amp; Engineering (Graduation Year: 2029)</p>
           </div>
 
           <div>

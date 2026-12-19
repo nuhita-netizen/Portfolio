@@ -97,7 +97,7 @@ export function EducationSection() {
 
             <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#2c2623]/12">
               <div>
-                <p className="text-2xl font-bold text-[#1b4d3e]">2028</p>
+                <p className="text-2xl font-bold text-[#1b4d3e]">2029</p>
                 <p className="text-[10px] uppercase tracking-[0.16em] text-[#6b6259] mt-1">Graduation Year</p>
               </div>
               <div>
@@ -209,7 +209,7 @@ export function CertificationsSection({ onOpenResume }) {
         <div className="gsap-reveal border border-[#2c2623]/15 bg-white p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-xs">
           <div className="space-y-2 max-w-xl">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#1b4d3e] font-semibold">
-              Curriculum Vitae · Class of 2028
+              Curriculum Vitae · Class of 2029
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#2c2623] tracking-tight">
               Academic &amp; Engineering Resume

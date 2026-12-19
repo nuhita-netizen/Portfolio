@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Mail, Briefcase, Code2, MapPin, ArrowRight, Send, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Mail, ArrowRight, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function Contact() {
   const [showForm, setShowForm] = useState(false);
@@ -9,45 +10,43 @@ export default function Contact() {
     subject: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'error'
 
-  const contactMethods = [
-    {
-      icon: <Mail size={16} />,
-      label: 'EMAIL',
-      value: 'nuhitag6@gmail.com',
-      href: 'mailto:nuhitag6@gmail.com',
-    },
-    {
-      icon: <Briefcase size={16} />,
-      label: 'LINKEDIN',
-      value: 'linkedin.com/in/gajula-nuhita-89653633a',
-      href: 'https://www.linkedin.com/in/gajula-nuhita-89653633a/',
-    },
-    {
-      icon: <Code2 size={16} />,
-      label: 'GITHUB',
-      value: 'github.com/nuhita-netizen',
-      href: 'https://github.com/nuhita-netizen',
-    },
-    {
-      icon: <MapPin size={16} />,
-      label: 'LOCATION',
-      value: 'Hyderabad, Telangana, India',
-      href: null,
-    },
-  ];
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, [showForm]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      formData.subject || `Portfolio Inquiry from ${formData.name || 'Visitor'}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-    );
-    window.location.href = `mailto:nuhitag6@gmail.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    setStatus('sending');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/nuhitag6@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          _subject: `Portfolio Inquiry: ${formData.subject}`,
+          message: formData.message,
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json();
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        setStatus('sent');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -67,38 +66,45 @@ export default function Contact() {
             </p>
           </div>
 
-          {/* Middle Contact Links */}
-          <div className="lg:col-span-4 lg:px-8 space-y-4">
-            {contactMethods.map((method) => {
-              const inner = (
-                <div className="flex items-start gap-3.5 group">
-                  <span className="p-2 rounded border border-[#2c2623]/15 bg-white text-[#1b4d3e] shrink-0 group-hover:border-[#1b4d3e] transition-colors">
-                    {method.icon}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-semibold tracking-[0.18em] text-[#7c7268]">
-                      {method.label}
-                    </p>
-                    <p className="text-xs sm:text-sm text-[#2c2623] group-hover:text-[#1b4d3e] truncate mt-0.5">
-                      {method.value}
-                    </p>
-                  </div>
-                </div>
-              );
+          {/* Middle Contact Links: Email Icon + Email ID, LinkedIn Icon, GitHub Icon */}
+          <div className="lg:col-span-4 lg:px-8 flex flex-col justify-center space-y-5">
+            <a
+              href="mailto:nuhitag6@gmail.com"
+              className="inline-flex items-center gap-3 text-sm font-medium text-[#2c2623] hover:text-[#1b4d3e] transition-colors group"
+            >
+              <span className="p-2.5 rounded border border-[#2c2623]/15 bg-white text-[#1b4d3e] shrink-0 group-hover:border-[#1b4d3e] transition-colors">
+                <Mail size={16} />
+              </span>
+              <span>nuhitag6@gmail.com</span>
+            </a>
 
-              if (!method.href) return <div key={method.label}>{inner}</div>;
-              return (
-                <a
-                  key={method.label}
-                  href={method.href}
-                  target={method.label === 'EMAIL' ? undefined : '_blank'}
-                  rel="noopener noreferrer"
-                  className="block"
-                >
-                  {inner}
-                </a>
-              );
-            })}
+            <div className="flex items-center gap-3">
+              <a
+                href="https://www.linkedin.com/in/gajula-nuhita-89653633a/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn"
+                className="p-2.5 rounded border border-[#2c2623]/15 bg-white text-[#1b4d3e] hover:border-[#1b4d3e] hover:bg-[#e6efe9] transition-colors"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+              </a>
+
+              <a
+                href="https://github.com/nuhita-netizen"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                title="GitHub"
+                className="p-2.5 rounded border border-[#2c2623]/15 bg-white text-[#1b4d3e] hover:border-[#1b4d3e] hover:bg-[#e6efe9] transition-colors"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           {/* Right Framed Action Box */}
@@ -106,7 +112,7 @@ export default function Contact() {
             <button
               type="button"
               onClick={() => setShowForm((v) => !v)}
-              className="w-full h-full min-h-[168px] border border-[#1b4d3e]/40 bg-white hover:bg-[#f3efe6] p-6 flex flex-col justify-between text-left transition-colors cursor-pointer"
+              className="w-full h-full min-h-[156px] border border-[#1b4d3e]/40 bg-white hover:bg-[#f3efe6] p-6 flex flex-col justify-between text-left transition-colors cursor-pointer"
             >
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2c2623] leading-relaxed max-w-[200px]">
                 Internships, collaborations &amp; career inquiries
@@ -187,15 +193,31 @@ export default function Contact() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-[#1b4d3e] hover:bg-[#143a2e] text-[#f7f5ef] font-semibold text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  disabled={status === 'sending'}
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-[#1b4d3e] hover:bg-[#143a2e] disabled:opacity-60 text-[#f7f5ef] font-semibold text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
                 >
-                  Send Message
+                  <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
                   <Send size={14} />
                 </button>
-                {submitted && (
+
+                {status === 'sent' && (
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1b4d3e]">
                     <CheckCircle2 size={15} />
-                    Opening email client to nuhitag6@gmail.com
+                    Message sent to nuhitag6@gmail.com.
+                  </span>
+                )}
+
+                {status === 'error' && (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700">
+                    <AlertCircle size={15} />
+                    Could not send directly right now —{' '}
+                    <a
+                      href={`mailto:nuhitag6@gmail.com?subject=${encodeURIComponent(formData.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}`}
+                      className="underline font-semibold"
+                    >
+                      click to email nuhitag6@gmail.com
+                    </a>
+                    .
                   </span>
                 )}
               </div>

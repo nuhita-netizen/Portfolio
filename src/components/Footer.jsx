@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="py-10 border-t border-[#2c2623]/10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-wide text-[#7c7268]">
         <div>
-          GAJULA NUHITA · COMPUTER SCIENCE &amp; ENGINEERING, JNTU HYDERABAD (CLASS OF 2028)
+          GAJULA NUHITA · COMPUTER SCIENCE &amp; ENGINEERING, JNTU HYDERABAD (CLASS OF 2029)
         </div>
         <div className="flex items-center gap-5 font-medium text-[#5c534b]">
           <a

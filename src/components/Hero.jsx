@@ -9,7 +9,7 @@ import { ArrowRight, Download } from 'lucide-react';
       >
         <div className="w-full max-w-5xl mx-auto gsap-hero">
           <p className="text-xs sm:text-sm font-medium text-[#5c534b] tracking-wide">
-            CSE Student · JNTU Hyderabad · Class of 2028
+            CSE Student · JNTU Hyderabad · Class of 2029
           </p>
 
               <h1 className="mt-5 text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.04em] leading-[0.95] text-[#2c2623]">
@@ -29,8 +29,8 @@ import { ArrowRight, Download } from 'lucide-react';
                   <ArrowRight size={16} />
                 </a>
                 <a
-                  href="/Gajula_Nuhita_Resume.pdf"
-                  download="Gajula_Nuhita_Resume.pdf"
+                  href="/Gajula.Nuhita_Resume.pdf"
+                  download="Gajula.Nuhita_Resume.pdf"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#2c2623] border-b border-[#2c2623]/30 hover:border-[#1b4d3e] hover:text-[#1b4d3e] pb-0.5 transition-colors"
                 >
                   <Download size={15} />

@@ -75,8 +75,8 @@ export default function Navbar() {
 
           <div className="hidden md:flex items-center justify-end">
             <a
-              href="/Gajula_Nuhita_Resume.pdf"
-              download="Gajula_Nuhita_Resume.pdf"
+              href="/Gajula.Nuhita_Resume.pdf"
+              download="Gajula.Nuhita_Resume.pdf"
               className="inline-flex items-center gap-1.5 px-1 py-1 text-sm font-semibold text-[#1b4d3e] hover:text-[#0f2f25] bg-transparent border-0 outline-none focus:outline-none focus-visible:underline transition-colors whitespace-nowrap"
             >
               <Download size={14} />
@@ -117,8 +117,8 @@ export default function Navbar() {
                 );
               })}
               <a
-                href="/Gajula_Nuhita_Resume.pdf"
-                download="Gajula_Nuhita_Resume.pdf"
+                href="/Gajula.Nuhita_Resume.pdf"
+                download="Gajula.Nuhita_Resume.pdf"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full text-left flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-[#1b4d3e] hover:bg-[#f3efe6]"
               >
