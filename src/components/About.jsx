@@ -1,26 +1,48 @@
 import React from 'react';
-import { GraduationCap, Cpu, Code2, MapPin, Quote } from 'lucide-react';
+import { GraduationCap, Award, Cpu, Code2, MapPin, Download } from 'lucide-react';
+import Skills from './Skills';
+
+const COURSEWORK = [
+  'Data Structures & Algorithms',
+  'Database Management Systems',
+  'Operating Systems',
+  'Statistical Methods',
+  'Discrete Mathematics',
+];
+
+const CREDENTIALS = [
+  {
+    title: 'NASSCOM Certified: AI & Data Analytics',
+    org: 'Skill India Digital Hub',
+  },
+  {
+    title: 'YUVA Data Analytics Internship',
+    org: '5-Week Statistical Capstone',
+  },
+  {
+    title: 'Forage Virtual Experience',
+    org: 'Software Engineering Workflows',
+  },
+  {
+    title: 'Coursera Specialization',
+    org: 'C for Beginners & Programming Foundations',
+  },
+];
+
+const INTERESTS = [
+  'Full-Stack Web Development (React, Next.js, FastAPI)',
+  'Applied Machine Learning & Statistical Analysis',
+  'Quantum Computing Foundations (Qiskit, IQM)',
+];
 
 export default function About() {
-  const highlights = [
-    { value: '5', label: 'Projects Shipped' },
-    { value: '2028', label: 'Graduation Year' },
-    { value: '4', label: 'Verified Credentials' },
-  ];
-
-  const facts = [
-    { icon: <GraduationCap size={16} />, label: 'University', value: 'JNTU Hyderabad (B.Tech CSE)' },
-    { icon: <Cpu size={16} />, label: 'Focus', value: 'Data Science, ML & Quantum Computing' },
-    { icon: <Code2 size={16} />, label: 'GitHub', value: 'nuhita-netizen' },
-    { icon: <MapPin size={16} />, label: 'Location', value: 'Hyderabad, India' },
-  ];
-
   return (
-    <section id="about" className="py-12 sm:py-16 scroll-mt-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-20 border-t border-[#2c2623]/12 scroll-mt-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Top Two-Column Hybrid Overview: Bio + Interests | Education + Credentials */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-start">
-          {/* Left Rail */}
-          <div className="lg:col-span-4 lg:pr-10 lg:border-r lg:border-[#2c2623]/12 space-y-6 gsap-reveal">
+          {/* Left Rail: Concise Profile & Professional Interests */}
+          <div className="lg:col-span-5 lg:pr-10 lg:border-r lg:border-[#2c2623]/12 space-y-6 gsap-reveal">
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-[0.26em] text-[#2c2623]">
                 About Me
@@ -28,65 +50,112 @@ export default function About() {
               <div className="w-7 h-[2px] bg-[#1b4d3e] mt-3" />
             </div>
 
-            <p className="text-sm text-[#5c534b] leading-relaxed">
-              Shipping statistical ML pipelines, FastAPI backends, WebSocket rooms, and live production React sites.
+            <p className="text-sm sm:text-base text-[#463f39] leading-relaxed">
+              I&apos;m <span className="font-semibold text-[#2c2623]">Gajula Nuhita</span>, a Computer Science &amp;
+              Engineering student at <span className="font-semibold text-[#2c2623]">JNTU Hyderabad</span>{' '}
+              graduating in <span className="font-semibold text-[#1b4d3e]">2028</span>. I build full-stack web
+              applications and machine learning projects, focusing on clean code and practical problem-solving.
             </p>
 
-            <ul className="space-y-3 pt-2 border-t border-[#2c2623]/10">
-              {facts.map((fact) => (
-                <li key={fact.label} className="flex items-start gap-3">
-                  <span className="mt-0.5 text-[#1b4d3e] shrink-0">{fact.icon}</span>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#7c7268]">{fact.label}</p>
-                    <p className="text-xs sm:text-sm font-medium text-[#2c2623]">{fact.value}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            {/* Professional Interests */}
+            <div className="space-y-2.5 pt-2 border-t border-[#2c2623]/10">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7c7268]">
+                Professional Interests
+              </p>
+              <ul className="space-y-2">
+                {INTERESTS.map((interest) => (
+                  <li key={interest} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#2c2623]">
+                    <Cpu size={14} className="text-[#1b4d3e] mt-0.5 shrink-0" />
+                    <span>{interest}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-[#2c2623]/10 text-xs text-[#5c534b]">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin size={14} className="text-[#1b4d3e]" />
+                Hyderabad, India
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Code2 size={14} className="text-[#1b4d3e]" />
+                nuhita-netizen
+              </span>
+            </div>
           </div>
 
-          {/* Right Editorial Narrative + Impact Strip + Framed Quote */}
-          <div className="lg:col-span-8 lg:pl-10 space-y-8 gsap-reveal">
-            {/* Key metrics strip */}
-            <div className="grid grid-cols-3 gap-6 pb-8 border-b border-[#2c2623]/12">
-              {highlights.map((item) => (
-                <div key={item.label}>
-                  <p className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1b4d3e]">
-                    {item.value}
-                  </p>
-                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#6b6259] mt-1.5">
-                    {item.label}
-                  </p>
+          {/* Right Column: Education, Coursework & Verified Experience */}
+          <div className="lg:col-span-7 lg:pl-10 space-y-6 gsap-reveal">
+            {/* Education Card */}
+            <div className="matte-panel rounded-xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <span className="p-2 rounded-lg bg-[#e6efe9] text-[#1b4d3e] shrink-0">
+                    <GraduationCap size={18} />
+                  </span>
+                  <div>
+                    <h3 className="text-base font-bold text-[#2c2623]">
+                      B.Tech in Computer Science &amp; Engineering
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#5c534b] mt-0.5">
+                      Jawaharlal Nehru Technological University (JNTU), Hyderabad
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded bg-[#f3efe6] border border-[#2c2623]/12 text-xs font-semibold text-[#1b4d3e]">
+                  Graduation: 2028
+                </span>
+              </div>
+
+              <div className="pt-3 border-t border-[#2c2623]/10">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7c7268] mb-2">
+                  Relevant Coursework
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {COURSEWORK.map((course) => (
+                    <span
+                      key={course}
+                      className="px-2.5 py-1 rounded border border-[#2c2623]/12 bg-[#faf8f3] text-xs text-[#2c2623]"
+                    >
+                      {course}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Experience & Certifications Compact Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {CREDENTIALS.map((cred) => (
+                <div key={cred.title} className="matte-subpanel rounded-xl p-4 flex items-start gap-3">
+                  <Award size={16} className="text-[#1b4d3e] mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-xs font-bold text-[#2c2623]">{cred.title}</p>
+                    <p className="text-[11px] text-[#5c534b] mt-0.5">{cred.org}</p>
+                  </div>
                 </div>
               ))}
             </div>
 
-            <div className="space-y-4 text-sm sm:text-base text-[#463f39] leading-relaxed">
-              <p>
-                I am a Computer Science &amp; Engineering undergraduate at{' '}
-                <span className="font-semibold text-[#2c2623]">JNTU Hyderabad (Graduation: 2028)</span> focusing on
-                Data Science, Machine Learning, and Quantum Computing.
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <p className="text-xs text-[#5c534b]">
+                Full academic summary and project overview available as a downloadable PDF resume.
               </p>
-              <p>
-                My engineering approach pairs statistical rigor—end-to-end data cleaning, parametric hypothesis
-                testing, and comparative regression benchmarking—with practical full-stack execution across
-                React, FastAPI, and real-time architectures.
-              </p>
-            </div>
-
-            {/* Framed editorial quote box */}
-            <div className="border border-[#2c2623]/15 bg-white p-5 sm:p-6 flex items-start gap-4 shadow-xs">
-              <Quote size={24} className="text-[#1b4d3e] shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm sm:text-base text-[#2c2623] italic leading-relaxed">
-                  &ldquo;Exploring Data, Intelligent Technologies &amp; Quantum Computing.&rdquo;
-                </p>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-[#7c7268] mt-2.5">
-                  Gajula Nuhita · Class of 2028
-                </p>
-              </div>
+              <a
+                href="/Gajula_Nuhita_Resume.pdf"
+                download="Gajula_Nuhita_Resume.pdf"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#1b4d3e] hover:bg-[#143a2e] text-[#f7f5ef] text-xs font-semibold transition-colors"
+              >
+                <Download size={14} />
+                <span>Download Resume</span>
+              </a>
             </div>
           </div>
+        </div>
+
+        {/* Consolidated Technical Skills inside About */}
+        <div className="pt-8 border-t border-[#2c2623]/12 gsap-reveal">
+          <Skills embedded />
         </div>
       </div>
     </section>

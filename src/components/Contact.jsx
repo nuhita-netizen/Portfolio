@@ -51,19 +51,19 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16 scroll-mt-16">
+    <section id="contact" className="py-20 border-t border-[#2c2623]/12 scroll-mt-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-stretch gsap-reveal">
           {/* Left Column */}
           <div className="lg:col-span-4 lg:pr-8 lg:border-r lg:border-[#2c2623]/12 flex flex-col justify-between space-y-6">
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-[0.26em] text-[#2c2623]">
-                Let&apos;s Connect
+                Contact
               </h2>
               <div className="w-7 h-[2px] bg-[#1b4d3e] mt-3" />
             </div>
             <p className="text-sm text-[#5c534b] leading-relaxed">
-              I&apos;m currently open to internships, data science research collaborations, and full-stack software opportunities.
+              Open to software engineering and machine learning internships, technical collaborations, and entry-level developer opportunities.
             </p>
           </div>
 
@@ -101,19 +101,19 @@ export default function Contact() {
             })}
           </div>
 
-          {/* Right Framed Box CTA */}
+          {/* Right Framed Action Box */}
           <div className="lg:col-span-4 lg:pl-8 flex flex-col">
             <button
               type="button"
               onClick={() => setShowForm((v) => !v)}
               className="w-full h-full min-h-[168px] border border-[#1b4d3e]/40 bg-white hover:bg-[#f3efe6] p-6 flex flex-col justify-between text-left transition-colors cursor-pointer"
             >
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2c2623] leading-relaxed max-w-[190px]">
-                Let&apos;s build something impactful together
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2c2623] leading-relaxed max-w-[200px]">
+                Internships, collaborations &amp; career inquiries
               </span>
               <div className="flex items-center justify-between pt-6">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1b4d3e]">
-                  {showForm ? 'Hide message box' : 'Send a message'}
+                  {showForm ? 'Hide message form' : 'Write a message'}
                 </span>
                 <ArrowRight size={16} className="text-[#1b4d3e]" />
               </div>
@@ -121,7 +121,6 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Expandable Minimal Message Composer */}
         {showForm && (
           <div className="mt-8 matte-panel rounded-2xl p-6 sm:p-8">
             <form className="space-y-4" onSubmit={handleSubmit}>
@@ -164,7 +163,7 @@ export default function Contact() {
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Collaboration Inquiry"
+                    placeholder="Internship or Collaboration Inquiry"
                     className="w-full px-3.5 py-2 rounded-md border border-[#2c2623]/15 bg-[#faf8f3] text-[#2c2623] placeholder-[#a89f94] text-sm focus:ring-1 focus:ring-[#1b4d3e] outline-none"
                   />
                 </div>
@@ -180,7 +179,7 @@ export default function Contact() {
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Share a quick note..."
+                  placeholder="Share details about the role or collaboration..."
                   className="w-full px-3.5 py-2 rounded-md border border-[#2c2623]/15 bg-[#faf8f3] text-[#2c2623] placeholder-[#a89f94] text-sm focus:ring-1 focus:ring-[#1b4d3e] outline-none resize-none"
                 />
               </div>

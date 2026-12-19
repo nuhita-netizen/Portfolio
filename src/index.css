@@ -20,13 +20,9 @@
   }
 }
 
-/* Warm ivory architectural square grid canvas (no blue, no black) */
+/* Clean warm ivory canvas */
 .editorial-grid-bg {
   background-color: #f6f4ef;
-  background-image:
-    linear-gradient(to right, rgba(44, 38, 35, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(44, 38, 35, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 /* Crisp porcelain & champagne stone card surfaces */

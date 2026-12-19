@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Code2,
   ExternalLink,
@@ -8,182 +9,174 @@ import {
   CheckCircle2,
   ArrowUpRight,
   Cpu,
+  FolderOpen,
 } from 'lucide-react';
 
 const PROJECTS = [
   {
     index: '01',
-    shortTitle: 'World Happiness Report',
-    proofBadge: 't = 16.84 · R² = 0.824 · Python',
-    title: 'World Happiness Report: Statistical Inference & ML Capstone',
-    subtitle: 'Data Science Capstone · YUVA Internship',
+    category: 'Real-World',
+    featured: true,
+    shortTitle: 'VIC Overseas Education',
+    proofBadge: 'Real-World · Live Client Site',
+    title: 'VIC Overseas Education: Study Abroad Consultancy Platform',
+    subtitle: 'Client Web Platform · Deployed on Vercel',
     teaser:
-      '5-week data pipeline auditing 2015–2022 global datasets, running parametric t-tests, and benchmarking 5 regression models.',
+      'Responsive study abroad consultancy platform built for VIC Overseas (Secunderabad) featuring multi-country guides, exam portals, and WhatsApp lead workflows.',
     problem:
-      'Determine which socio-economic variables reliably drive national happiness scores and verify out-of-sample predictive accuracy without multicollinearity distortion.',
+      'Give an overseas education consultancy a fast, mobile-friendly production website that guides prospective students through country destinations, entrance exams, and adviser enquiries.',
     engineering:
-      'Built a reproducible Pandas/SciPy cleaning and schema-validation pipeline, checked Variance Inflation Factors (VIF < 3.2), proved group separation via a two-sample independent t-test (p = 1.14e-42), and benchmarked OLS, Ridge, Lasso, ElasticNet, and Random Forest regressors with residual diagnostics.',
+      'Built modular multi-route React UI with React Router covering 6 country pages, exams, and scholarships portals; styled with Tailwind CSS and Framer Motion transitions; integrated WhatsApp-prefilled enquiry flows and shipped on Vercel.',
+    contributions: [
+      'Built multi-route React UI covering 6 country destination pages, exams, and scholarships portals',
+      'Implemented an interactive 8-stage study abroad application roadmap with Framer Motion transitions',
+      'Wired WhatsApp-prefilled lead enquiry forms and deployed the SEO-ready Vite bundle to Vercel',
+    ],
     metrics: [
-      { k: 'Two-Sample t-Test', v: 't = 16.84 (p < 0.0001)' },
-      { k: 'Best Fit (Random Forest)', v: 'R² = 0.824 · RMSE = 0.38' },
-      { k: 'Multicollinearity', v: 'VIF < 3.2 across indicators' },
+      { k: 'Scope', v: '6 country routes · 8-stage roadmap' },
+      { k: 'Lead Flow', v: 'WhatsApp-prefilled enquiries' },
+      { k: 'Status', v: 'Live production on Vercel' },
     ],
     features: [
-      'Automated missing-value auditing and multi-year schema harmonization',
-      'Four statistical plots: regional distributions, scatter, heatmap, and top-vs-bottom cohort contrast',
-      '5-model regression benchmark comparing OLS, Ridge, Lasso, ElasticNet, and Random Forest',
-      'Reproducible environment via requirements.txt and automated Week 5 executive report',
-    ],
-    tech: ['Python', 'Pandas', 'Scikit-Learn', 'SciPy', 'Matplotlib', 'Seaborn'],
-    github: 'https://github.com/nuhita-netizen/Happiness-report',
-    tilt: '-rotate-6 md:-translate-y-4',
-    pinColor: '#c9a66b',
-  },
-  {
-    index: '02',
-    shortTitle: 'BrewSpare',
-    proofBadge: 'Next.js · FastAPI · TCS Hack',
-    title: 'BrewSpare: Brewery Maintenance & Spare-Parts Planning Engine',
-    subtitle: 'Predictive Ops · TCS Hackathon',
-    teaser:
-      'Local-first maintenance & spare-parts planner linking machine risk scoring, lead-time demand forecasting, and carrying costs.',
-    problem:
-      'Prevent costly manufacturing downtime through deterministic spare-parts planning while avoiding excess inventory carrying costs.',
-    engineering:
-      'Architected a decoupled Next.js (TypeScript) frontend backed by FastAPI + SQLAlchemy (SQLite) for zero-dependency local persistence. Modeled deterministic demand formulas tying maintenance schedules to supplier lead times and what-if disruption scenarios.',
-    metrics: [
-      { k: 'Architecture', v: 'Next.js + FastAPI + SQLite' },
-      { k: 'Demand Forecast', v: 'Lead-time & cadence driven' },
-      { k: 'Cost Engine', v: 'Slow-moving inventory detector' },
-    ],
-    features: [
-      'Plant command center scoring equipment condition risk across production assets',
-      'Deterministic spare-parts demand calculator tied to supplier lead times',
-      'Procurement planner writing structured local planning records',
-      'Disruption scenario simulator modeling shipping delays and throughput increases',
-    ],
-    tech: ['Next.js', 'React', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'SQLite'],
-    github: 'https://github.com/nuhita-netizen/BrewSpare-hack',
-    tilt: '-rotate-2 md:translate-y-3',
-    pinColor: '#d97757',
-  },
-  {
-    index: '03',
-    shortTitle: 'GrindRoom',
-    proofBadge: 'WebSockets · Live v1.4',
-    title: 'GrindRoom: Real-Time Collaborative Focus Platform',
-    subtitle: 'WebSocket Telemetry · Live v1.4',
-    teaser:
-      'Real-time collaborative study rooms with active focus telemetry, synchronized Pomodoro intervals, and multi-room WebSockets.',
-    problem:
-      'Keep distributed student cohorts synchronized in shared study sessions without drift across client clocks or room disconnects.',
-    engineering:
-      'Engineered authoritative room-state events over Socket.IO with Node.js/FastAPI services so all participants receive synchronized Pomodoro ticks, join/leave broadcasts, and live telemetry updates under Railway hosting.',
-    metrics: [
-      { k: 'Transport', v: 'Socket.IO bi-directional events' },
-      { k: 'Room State', v: 'Synchronized multi-room timers' },
-      { k: 'Deployment', v: 'Shipped v1.4 on Railway' },
-    ],
-    features: [
-      'Synchronized Pomodoro focus and break timers broadcast across rooms',
-      'Dynamic room creation, clustering, and live member presence state',
-      'Active session telemetry tracking study blocks cleanly',
-    ],
-    tech: ['React', 'Node.js', 'FastAPI', 'Socket.IO', 'Railway'],
-    github: 'https://github.com/nuhita-netizen/Studybuddy',
-    tilt: 'rotate-3 md:translate-y-6',
-    pinColor: '#a3b18a',
-  },
-  {
-    index: '04',
-    shortTitle: 'BenefitBuddy',
-    proofBadge: 'XGBoost · FastAPI · Gemini',
-    title: 'BenefitBuddy: AI Government Scheme Eligibility Platform',
-    subtitle: 'Civic AI & NLP · UTKARSH 1.0 Hackathon',
-    teaser:
-      'Hybrid deterministic rule graph + XGBoost ML ranker matching citizens to eligible public schemes and insurance options.',
-    problem:
-      'Replace fragmented manual scheme searching with accurate eligibility filtering and clear multi-scheme ranking from a single citizen profile.',
-    engineering:
-      'Separated hard statutory constraints (handled by a deterministic rule engine to eliminate false positives) from relevance ranking (scored by XGBoost), paired with Gemini API contextual explanations and FastAPI + PostgreSQL storage.',
-    metrics: [
-      { k: 'Gatekeeper', v: 'Zero-hallucination hard rule engine' },
-      { k: 'Ranking', v: 'XGBoost relevance & benefit score' },
-      { k: 'Validation', v: 'Tested on farmer & student profiles' },
-    ],
-    features: [
-      'Two-stage pipeline: deterministic rule filter before XGBoost scheme ranking',
-      'Unified profile matching welfare schemes alongside insurance comparisons',
-      'Automated validation concept refreshing rule criteria against official updates',
-    ],
-    tech: ['Python', 'XGBoost', 'FastAPI', 'Gemini API', 'PostgreSQL'],
-    github: 'https://github.com/nuhita-netizen',
-    tilt: '-rotate-3 md:-translate-y-1',
-    pinColor: '#c9a66b',
-  },
-  {
-    index: '05',
-    shortTitle: 'VIC Overseas',
-    proofBadge: 'Live on Vercel · React/Vite',
-    title: 'VIC Overseas Website: Study Abroad Consultancy Platform',
-    subtitle: 'Client Web Platform · Production SEO',
-    teaser:
-      'Shipped, SEO-ready React/Vite client website featuring 6 country routes, an 8-stage application flow, and WhatsApp lead routing.',
-    problem:
-      'Give a Secunderabad overseas education consultancy a fast, mobile-first production website that funnels prospects cleanly from country research to direct adviser WhatsApp enquiries.',
-    engineering:
-      'Built modular React Router multi-route architecture covering 6 countries, exams, and scholarships pages, optimized Vite bundle delivery on Vercel, and integrated prefilled WhatsApp enquiry payloads for zero-backend lead capture.',
-    metrics: [
-      { k: 'Architecture', v: '6 country routes · 8-stage flow' },
-      { k: 'Lead Pipeline', v: 'WhatsApp-prefilled enquiries' },
-      { k: 'Hosting', v: 'Live production on Vercel' },
-    ],
-    features: [
-      '6 dedicated country destination pages plus exams & scholarships portals',
-      'Interactive 8-stage study abroad application roadmap',
-      'Responsive UI with Framer Motion transitions and instant WhatsApp routing',
+      '6 country destination guides plus exams and scholarships portals',
+      'Step-by-step 8-stage study abroad application roadmap',
+      'Responsive mobile layout with smooth transitions and direct WhatsApp lead forms',
     ],
     tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'Vercel'],
     github: 'https://github.com/nuhita-netizen/VIC-Website',
     live: 'https://vic-website-pi.vercel.app',
-    tilt: 'rotate-6 md:-translate-y-4',
-    pinColor: '#d97757',
+  },
+  {
+    index: '02',
+    category: 'Academic',
+    featured: false,
+    shortTitle: 'World Happiness Report',
+    proofBadge: 'Academic · R² = 0.824',
+    title: 'World Happiness Report: Statistical Inference & ML Capstone',
+    subtitle: 'Data Science Capstone · YUVA Internship',
+    teaser:
+      '5-week data pipeline cleaning 2015–2022 global datasets, running t-tests, and comparing 5 regression models.',
+    problem:
+      'Determine which socio-economic factors best predict national happiness scores and check whether models hold up under collinearity diagnostics.',
+    engineering:
+      'Built a reproducible Pandas and SciPy data-cleaning pipeline, verified low multicollinearity (VIF < 3.2), ran a two-sample t-test (t = 16.84, p < 0.0001), and compared OLS, Ridge, Lasso, ElasticNet, and Random Forest models using R², RMSE, and residual plots.',
+    metrics: [
+      { k: 'Two-Sample t-Test', v: 't = 16.84 (p < 0.0001)' },
+      { k: 'Best Fit (Random Forest)', v: 'R² = 0.824 · RMSE = 0.38' },
+      { k: 'Collinearity Check', v: 'VIF < 3.2 across features' },
+    ],
+    features: [
+      'Missing-value auditing and data validation across multiple years',
+      'Four plots: regional distributions, scatter, correlation heatmap, and top-vs-bottom groups',
+      'Comparison of 5 regression models (OLS, Ridge, Lasso, ElasticNet, Random Forest)',
+      'Residual diagnostics, feature importance charts, and requirements.txt setup',
+    ],
+    tech: ['Python', 'Pandas', 'Scikit-Learn', 'SciPy', 'Matplotlib', 'Seaborn'],
+    github: 'https://github.com/nuhita-netizen/Happiness-report',
+  },
+  {
+    index: '03',
+    category: 'Real-World',
+    featured: false,
+    shortTitle: 'BrewSpare',
+    proofBadge: 'Real-World · TCS Hackathon',
+    title: 'BrewSpare: Brewery Maintenance & Spare-Parts Planning Engine',
+    subtitle: 'TCS Hackathon Project',
+    teaser:
+      'Local-first industrial maintenance and spare-parts planner linking equipment condition risk, demand forecasts, and holding costs.',
+    problem:
+      'Help manufacturing teams prevent unexpected equipment downtime without over-ordering expensive spare parts.',
+    engineering:
+      'Built a Next.js (TypeScript) frontend connected to a FastAPI backend with SQLAlchemy and SQLite for local persistence. Linked maintenance schedules to supplier lead-time formulas and what-if delay scenarios.',
+    metrics: [
+      { k: 'Stack', v: 'Next.js + FastAPI + SQLite' },
+      { k: 'Forecasting', v: 'Lead-time & maintenance driven' },
+      { k: 'Cost Tracking', v: 'Slow-moving inventory detector' },
+    ],
+    features: [
+      'Dashboard scoring equipment maintenance risk across plant assets',
+      'Spare-parts demand calculator tied to supplier lead times',
+      'Procurement planner saving structured local planning records',
+      'Scenario simulator modeling shipping delays and production spikes',
+    ],
+    tech: ['Next.js', 'React', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'SQLite'],
+    github: 'https://github.com/nuhita-netizen/BrewSpare-hack',
+  },
+  {
+    index: '04',
+    category: 'Personal',
+    featured: false,
+    shortTitle: 'GrindRoom',
+    proofBadge: 'Personal · Socket.IO v1.4',
+    title: 'GrindRoom: Real-Time Collaborative Focus Platform',
+    subtitle: 'Real-Time Study App · Feb – June 2026',
+    teaser:
+      'Collaborative study rooms with shared Pomodoro timers, live member presence, and Socket.IO synchronization.',
+    problem:
+      'Keep remote study groups working on the same focus schedule without timer drift across browsers.',
+    engineering:
+      'Implemented room-state broadcasts over Socket.IO with Node.js and FastAPI services so connected participants share synchronized Pomodoro timers, join/leave updates, and session logs hosted on Railway.',
+    metrics: [
+      { k: 'Real-Time Sync', v: 'Socket.IO room events' },
+      { k: 'Timers', v: 'Shared multi-room Pomodoro ticks' },
+      { k: 'Deployment', v: 'Live v1.4 on Railway' },
+    ],
+    features: [
+      'Synchronized Pomodoro focus and break timers across active rooms',
+      'Room creation and live member presence updates',
+      'Session time tracking across collaborative study blocks',
+    ],
+    tech: ['React', 'Node.js', 'FastAPI', 'Socket.IO', 'Railway'],
+    github: 'https://github.com/nuhita-netizen/Studybuddy',
+  },
+  {
+    index: '05',
+    category: 'Academic',
+    featured: false,
+    shortTitle: 'BenefitBuddy',
+    proofBadge: 'Academic · XGBoost + FastAPI',
+    title: 'BenefitBuddy: AI Government Scheme Eligibility Platform',
+    subtitle: 'UTKARSH 1.0 / IIT-B Honeywell Hackathon',
+    teaser:
+      'Hybrid rule engine and XGBoost ranker matching citizens to eligible government welfare and insurance schemes.',
+    problem:
+      'Help citizens quickly find public schemes they actually qualify for instead of manually reading long PDF guidelines.',
+    engineering:
+      'Separated hard eligibility criteria (handled by a deterministic rule engine to avoid false matches) from scheme ranking (scored with XGBoost), paired with Gemini API summaries and FastAPI + PostgreSQL storage.',
+    metrics: [
+      { k: 'Eligibility Filter', v: 'Deterministic rule engine' },
+      { k: 'Ranking Model', v: 'XGBoost relevance score' },
+      { k: 'Test Profiles', v: 'Farmer & student scenarios' },
+    ],
+    features: [
+      'Two-stage pipeline: deterministic rule filter followed by XGBoost ranking',
+      'Combined public scheme matching and insurance comparison per profile',
+      'Tested on real eligibility cases including farmer subsidies and student scholarships',
+    ],
+    tech: ['Python', 'XGBoost', 'FastAPI', 'Gemini API', 'PostgreSQL'],
+    github: 'https://github.com/nuhita-netizen',
   },
 ];
 
-function PushPin({ color = '#c9a66b' }) {
-  return (
-    <svg
-      width="26"
-      height="26"
-      viewBox="0 0 28 28"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="drop-shadow-[0_4px_6px_rgba(44,38,35,0.35)]"
-      aria-hidden="true"
-    >
-      <path d="M13 17 L9 25" stroke="#5c534b" strokeWidth="1.6" strokeLinecap="round" />
-      <ellipse cx="15" cy="13" rx="6.5" ry="4.5" transform="rotate(24 15 13)" fill="#6b5839" />
-      <path d="M13 11 L19 5" stroke={color} strokeWidth="4.2" strokeLinecap="round" />
-      <ellipse cx="19.5" cy="5.5" rx="5" ry="3.5" transform="rotate(24 19.5 5.5)" fill={color} />
-      <ellipse cx="18.8" cy="4.8" rx="2" ry="1.2" transform="rotate(24 18.8 4.8)" fill="#fffbeb" opacity="0.85" />
-    </svg>
-  );
-}
+const CATEGORIES = ['All', 'Real-World', 'Academic', 'Personal'];
 
-export default function Projects({ initialProjectIdx = null, onClearInitialProject }) {
-  const [selectedIdx, setSelectedIdx] = useState(initialProjectIdx);
-  const selected = selectedIdx !== null ? PROJECTS[selectedIdx] : null;
+export default function Projects({ externalSelectedIdx = null, onClearExternalSelection }) {
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [selectedIdx, setSelectedIdx] = useState(null);
 
   useEffect(() => {
-    if (initialProjectIdx !== null && initialProjectIdx !== undefined) {
-      setSelectedIdx(initialProjectIdx);
+    ScrollTrigger.refresh();
+  }, [activeCategory]);
+
+  useEffect(() => {
+    if (externalSelectedIdx !== null && externalSelectedIdx !== undefined) {
+      setSelectedIdx(externalSelectedIdx);
     }
-  }, [initialProjectIdx]);
+  }, [externalSelectedIdx]);
 
   const closeModal = () => {
     setSelectedIdx(null);
-    if (onClearInitialProject) onClearInitialProject();
+    if (onClearExternalSelection) onClearExternalSelection();
   };
 
   useEffect(() => {
@@ -197,111 +190,226 @@ export default function Projects({ initialProjectIdx = null, onClearInitialProje
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedIdx]);
 
+  const featuredProject = PROJECTS[0];
+  const otherProjects = PROJECTS.slice(1).filter(
+    (p) => activeCategory === 'All' || p.category === activeCategory
+  );
+  const showFeaturedInFilter = activeCategory === 'All' || activeCategory === 'Real-World';
+  const selected = selectedIdx !== null ? PROJECTS[selectedIdx] : null;
+
   return (
-    <section
-      id="projects"
-      className="relative py-12 sm:py-16 overflow-hidden scroll-mt-16"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top editorial copy */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 mb-10 gsap-reveal">
+    <section id="projects" className="py-20 border-t border-[#2c2623]/12 scroll-mt-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Section Header + Category Filter */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#2c2623]/12 gsap-reveal">
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.26em] text-[#2c2623]">
-              Engineering Projects
+              Projects
             </h2>
             <div className="w-7 h-[2px] bg-[#1b4d3e] mt-3" />
+            <p className="text-sm text-[#5c534b] mt-3 max-w-xl">
+              Real-world client software, academic research capstones, and personal web applications organized as project folders.
+            </p>
           </div>
 
-          <div className="sm:max-w-xs sm:text-right text-[11px] text-[#5c534b] leading-relaxed space-y-1">
-            <p className="text-[#8f857b] tracking-widest">× × ×</p>
-            <p>
-              Statistical models, predictive maintenance engines, WebSocket rooms, and live client apps. Click any
-              card to inspect architecture &amp; tradeoffs.
-            </p>
-            <p className="text-[10px] text-[#7c7268] tracking-wider uppercase">[ 5 Shipped Systems ]</p>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+            {CATEGORIES.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors cursor-pointer ${
+                    active
+                      ? 'nav-box-active'
+                      : 'border border-[#2c2623]/15 bg-white text-[#5c534b] hover:text-[#1b4d3e] hover:border-[#1b4d3e]/40'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Stage: Subtle Display Type + Fanned Forest Pine Pinned Cards (No Grid Layout) */}
-        <div className="relative py-10 sm:py-14 gsap-reveal">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none text-center font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[3.4rem] sm:text-[6.2rem] md:text-[7.8rem] text-[#2c2623]/[0.07]"
-          >
-            <div>SYSTEMS</div>
-            <div>SHIPPED</div>
-            <div>LIVE</div>
-          </div>
+        {/* FEATURED REAL-WORLD PROJECT FOLDER: VIC Overseas Education */}
+        {showFeaturedInFilter && (
+          <div className="relative pt-7 gsap-reveal">
+            {/* Champagne Stone Back Folder Shell + Protruding Tab */}
+            <div className="relative mx-auto rounded-2xl rounded-tl-none bg-gradient-to-b from-[#dfd8cc] via-[#e9e3d9] to-[#d4ccc0] border border-[#2c2623]/15 shadow-[0_20px_48px_rgba(44,38,35,0.14)] pt-3 px-3 sm:px-5 pb-3">
+              {/* Protruding Top-Left Folder Tab */}
+              <div className="absolute -top-7 left-0 inline-flex items-center gap-2 px-4 h-7 rounded-t-xl bg-gradient-to-b from-[#dfd8cc] to-[#d6cec0] border-t border-x border-[#2c2623]/15 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1b4d3e]">
+                <FolderOpen size={12} />
+                <span>Featured Real-World Folder</span>
+              </div>
 
-          <div className="relative -mt-20 sm:-mt-32 md:-mt-40 flex flex-col md:flex-row items-center justify-center gap-5 md:gap-0 md:-space-x-5 lg:-space-x-6 px-2">
-            {PROJECTS.map((project, idx) => (
-              <button
-                key={project.index}
-                type="button"
-                onClick={() => setSelectedIdx(idx)}
-                aria-label={`Open case study for ${project.shortTitle}`}
-                style={{ zIndex: 10 + idx }}
-                className={
-                  `group relative w-full max-w-[270px] md:w-[215px] lg:w-[230px] aspect-square text-left p-5 flex flex-col justify-between ` +
-                  `bg-gradient-to-br from-[#215947] via-[#1b4d3e] to-[#13382d] ` +
-                  `border border-[#e8e2d8]/30 shadow-[0_22px_40px_rgba(27,77,62,0.26)] ` +
-                  `transition-all duration-300 ease-out cursor-pointer ` +
-                  `hover:!-translate-y-6 hover:!rotate-0 hover:!z-40 hover:border-[#f7f5ef]/70 ` +
-                  `focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e] ` +
-                  project.tilt
-                }
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(247,245,239,0.09),transparent_60%)]"
-                />
-
-                {/* Top-right 3D Pushpin */}
-                <span className="absolute -top-3 right-3 transition-transform duration-300 group-hover:scale-110">
-                  <PushPin color={project.pinColor} />
-                </span>
-
-                {/* Concrete Stack/Proof Tag + Teaser */}
-                <div className="relative z-10 pr-5 space-y-2">
-                  <span className="inline-block px-2 py-0.5 rounded bg-[#f7f5ef]/12 border border-[#f7f5ef]/20 text-[9px] font-mono text-[#e6efe9]">
-                    {project.proofBadge}
+              {/* Peeking Ivory "My Contributions" Sheet inside Folder */}
+              <div className="relative z-10 rounded-t-xl bg-gradient-to-b from-[#ffffff] to-[#f8f5ee] border border-b-0 border-[#2c2623]/18 p-5 sm:p-6 pb-8 -mb-4 shadow-[0_-6px_20px_rgba(44,38,35,0.08)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1b4d3e]">
+                    My Contributions
                   </span>
-                  <p className="text-[11px] sm:text-xs text-[#e2ece6] leading-relaxed">
-                    {project.teaser}
-                  </p>
+                  <span className="px-2 py-0.5 rounded bg-[#e6efe9] border border-[#1b4d3e]/20 text-[#1b4d3e] text-[10px] font-mono font-semibold">
+                    {featuredProject.category} · Live Production
+                  </span>
+                </div>
+                <ul className="space-y-2">
+                  {featuredProject.contributions.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#2c2623]">
+                      <CheckCircle2 size={15} className="text-[#1b4d3e] mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Foreground Deep Forest-Pine Folder Cover */}
+            <div className="relative z-20 -mt-3 rounded-2xl bg-gradient-to-br from-[#215947] via-[#1b4d3e] to-[#13382d] border border-[#e8e2d8]/25 shadow-[0_-10px_28px_rgba(27,77,62,0.2),0_22px_44px_rgba(27,77,62,0.24)] p-6 sm:p-8 text-[#f7f5ef]">
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute -top-3.5 right-8 w-44 h-3.5 rounded-t-lg bg-[#25624e] border-t border-x border-[#e8e2d8]/25"
+              />
+
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#c4d8cd]">
+                    FILE 01 · {featuredProject.subtitle}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#f7f5ef] mt-1">
+                    {featuredProject.shortTitle}
+                  </h3>
                 </div>
 
-                {/* Bottom Card Title + Index */}
-                <div className="relative z-10 flex items-end justify-between gap-2 pt-3">
-                  <span className="text-[10px] font-mono text-[#b7cbc0]">[{project.index}]</span>
-                  <div className="text-right">
-                    <span className="block text-[9px] uppercase tracking-[0.16em] text-[#e6d5b8] opacity-0 group-hover:opacity-100 transition-opacity">
-                      Open Case Study ↗
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <a
+                    href={featuredProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#f7f5ef] hover:bg-white text-[#163e32] text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
+                  >
+                    <ExternalLink size={14} />
+                    Live Site
+                  </a>
+                  <a
+                    href={featuredProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-[#f7f5ef]/35 bg-[#f7f5ef]/10 hover:bg-[#f7f5ef]/20 text-[#f7f5ef] text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
+                  >
+                    <Code2 size={14} />
+                    View Code
+                  </a>
+                </div>
+              </div>
+
+              <p className="text-sm text-[#dce9e1] leading-relaxed mt-3 max-w-3xl">
+                {featuredProject.teaser}
+              </p>
+
+              <div className="mt-5 pt-4 border-t border-[#f7f5ef]/15 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {featuredProject.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="px-2.5 py-1 rounded bg-[#f7f5ef]/12 border border-[#f7f5ef]/20 text-[#e6efe9] text-xs font-medium"
+                    >
+                      {t}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#f7f5ef] leading-tight">
-                      {project.shortTitle}
-                    </h3>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIdx(0)}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#f7f5ef] hover:underline cursor-pointer"
+                >
+                  <span>Open full case study</span>
+                  <ArrowUpRight size={13} />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* CATEGORIZED MINI PROJECT FOLDERS (Academic, Personal, Real-World) */}
+        {otherProjects.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10 pt-2 gsap-reveal">
+            {otherProjects.map((project) => {
+              const actualIdx = PROJECTS.findIndex((p) => p.index === project.index);
+              return (
+                <div key={project.index} className="group relative pt-6 flex flex-col">
+                  {/* Champagne Stone Back Folder Tab + Peeking Document Header */}
+                  <div className="relative rounded-t-2xl bg-gradient-to-b from-[#dfd8cc] via-[#e9e3d9] to-[#d4ccc0] border border-[#2c2623]/15 px-3 pt-2.5 pb-4 shadow-[0_14px_30px_rgba(44,38,35,0.1)] transition-transform duration-200 group-hover:-translate-y-1">
+                    {/* Left Folder Tab with Category */}
+                    <div className="absolute -top-6 left-0 inline-flex items-center gap-1.5 px-3.5 h-6 rounded-t-lg bg-gradient-to-b from-[#dfd8cc] to-[#d6cec0] border-t border-x border-[#2c2623]/15 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1b4d3e]">
+                      <FolderOpen size={11} />
+                      <span>{project.category}</span>
+                    </div>
+
+                    {/* Peeking Ivory Sheet inside Mini Folder */}
+                    <div className="rounded-t-lg bg-gradient-to-b from-[#ffffff] to-[#f8f5ee] border border-b-0 border-[#2c2623]/15 px-4 pt-3 pb-5 -mb-4 flex items-center justify-between gap-2 transition-transform duration-200 group-hover:-translate-y-1">
+                      <span className="text-[10px] font-mono font-semibold text-[#7c7268]">
+                        FILE {project.index} · {project.subtitle}
+                      </span>
+                      <span className="w-2 h-2 rounded-full bg-[#1b4d3e]" />
+                    </div>
+                  </div>
+
+                  {/* Foreground Matte Folder Front Cover */}
+                  <div className="relative z-10 -mt-2 flex-1 rounded-2xl bg-gradient-to-br from-[#215947] via-[#1b4d3e] to-[#13382d] border border-[#e8e2d8]/25 shadow-[0_-6px_18px_rgba(27,77,62,0.16),0_16px_32px_rgba(27,77,62,0.2)] p-5 text-[#f7f5ef] flex flex-col justify-between gap-4">
+                    <div>
+                      <h3 className="text-lg font-bold text-[#f7f5ef] leading-snug">
+                        {project.shortTitle}
+                      </h3>
+                      <p className="text-sm text-[#dce9e1] mt-2 leading-relaxed">
+                        {project.teaser}
+                      </p>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.slice(0, 5).map((t) => (
+                          <span
+                            key={t}
+                            className="px-2 py-0.5 rounded bg-[#f7f5ef]/12 border border-[#f7f5ef]/20 text-[#e6efe9] text-[11px] font-medium"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="pt-3 border-t border-[#f7f5ef]/15 flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedIdx(actualIdx)}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#f7f5ef] hover:underline cursor-pointer"
+                        >
+                          <span>Open folder</span>
+                          <ArrowUpRight size={13} />
+                        </button>
+
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#d8e6de] hover:text-white"
+                        >
+                          <Code2 size={13} />
+                          Code
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </button>
-            ))}
+              );
+            })}
           </div>
-        </div>
-
-        {/* Bottom Micro Footer Annotation */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-8 gsap-reveal">
-          <p className="text-xs text-[#6b6259]">
-            Click any card above to inspect system architecture, metrics, and GitHub source repositories.
-          </p>
-          <div className="sm:max-w-xs sm:text-right text-[11px] text-[#5c534b] leading-relaxed space-y-1">
-            <p className="text-[#8f857b] tracking-widest">× × ×</p>
-            <p>Built from raw datasets, deterministic rules, REST APIs, and production React frontends.</p>
-            <p className="text-[10px] text-[#7c7268] font-mono">[ {PROJECTS.length} Builds ]</p>
-          </div>
-        </div>
+        )}
       </div>
 
-      {/* Interactive Opened Engineering Case Study Modal */}
+      {/* Opened Project Detail Modal */}
       {selected && (
         <div
           role="dialog"
@@ -314,11 +422,10 @@ export default function Projects({ initialProjectIdx = null, onClearInitialProje
             className="w-full max-w-3xl max-h-[90vh] overflow-y-auto matte-panel rounded-2xl p-6 sm:p-8 space-y-6 relative"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Top Bar */}
             <div className="flex items-start justify-between gap-4 border-b border-[#2c2623]/10 pb-4">
               <div>
                 <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-[#1b4d3e] font-semibold">
-                  <span>Build {selected.index}</span>
+                  <span>{selected.category}</span>
                   <span className="text-[#a89f94]">/</span>
                   <span className="text-[#5c534b] font-medium">{selected.subtitle}</span>
                 </div>
@@ -337,23 +444,21 @@ export default function Projects({ initialProjectIdx = null, onClearInitialProje
               </button>
             </div>
 
-            {/* Problem & Architecture */}
             <div className="space-y-3">
               <div className="matte-subpanel rounded-xl p-4">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#7c7268] mb-1">Problem Solved</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#7c7268] mb-1">Problem</p>
                 <p className="text-xs sm:text-sm text-[#2c2623] font-medium">{selected.problem}</p>
               </div>
 
               <div className="rounded-xl border border-[#1b4d3e]/20 bg-[#e6efe9]/50 p-4">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-[#1b4d3e] font-semibold mb-1.5 flex items-center gap-1.5">
                   <Cpu size={13} />
-                  How It Was Engineered
+                  Implementation
                 </p>
                 <p className="text-xs sm:text-sm text-[#2c2623] leading-relaxed">{selected.engineering}</p>
               </div>
             </div>
 
-            {/* Verified Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {selected.metrics.map((m) => (
                 <div key={m.k} className="matte-subpanel rounded-xl p-3.5">
@@ -363,10 +468,9 @@ export default function Projects({ initialProjectIdx = null, onClearInitialProje
               ))}
             </div>
 
-            {/* Key Deliverables */}
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6b6259] mb-3">
-                Shipped Deliverables
+                Key Features
               </h4>
               <ul className="space-y-2">
                 {selected.features.map((feat) => (
@@ -378,7 +482,6 @@ export default function Projects({ initialProjectIdx = null, onClearInitialProje
               </ul>
             </div>
 
-            {/* Tech Stack */}
             <div className="flex flex-wrap gap-2 pt-2 border-t border-[#2c2623]/10">
               {selected.tech.map((t) => (
                 <span
@@ -390,7 +493,6 @@ export default function Projects({ initialProjectIdx = null, onClearInitialProje
               ))}
             </div>
 
-            {/* Footer Controls + Links */}
             <div className="pt-4 border-t border-[#2c2623]/10 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2">
                 <button
@@ -433,7 +535,7 @@ export default function Projects({ initialProjectIdx = null, onClearInitialProje
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#1b4d3e] hover:bg-[#143a2e] text-[#f7f5ef] text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
                   <Code2 size={14} />
-                  View Source
+                  View Code
                   <ArrowUpRight size={14} />
                 </a>
               </div>

@@ -72,7 +72,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 maintenance and spare-parts inventory planning with Next.js, FastAPI, and TypeScript.
               </li>
               <li>
-                <span className="font-semibold text-[#2c2623]">VIC Overseas Website:</span> Responsive React, Vite,
+                <span className="font-semibold text-[#2c2623]">VIC Overseas Education:</span> Responsive React, Vite,
                 and Tailwind CSS web platform deployed on Vercel.
               </li>
               <li>
