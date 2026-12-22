@@ -37,9 +37,8 @@ function App() {
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: el,
-                start: 'top 92%',
-                end: 'bottom 2%',
-                toggleActions: 'play reverse play reverse',
+                start: 'top 95%',
+                toggleActions: 'play none none reverse',
               },
             }
           );

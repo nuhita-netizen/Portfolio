@@ -1,27 +1,52 @@
 import React, { useState, useEffect } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, ArrowRight, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, ArrowRight, Send, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
 
 export default function Contact() {
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(true);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    linkedin: '',
     subject: '',
     message: '',
   });
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'error'
+  const [statusMessage, setStatusMessage] = useState('');
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     ScrollTrigger.refresh();
-  }, [showForm]);
+  }, [showForm, status]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('nuhitag6@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard may be unavailable in restricted contexts
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const trimmedEmail = formData.email.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const blockedDomains = ['example.com', 'test.com', 'mailinator.com'];
+    const emailDomain = trimmedEmail.split('@')[1]?.toLowerCase() || '';
+
+    if (!emailPattern.test(trimmedEmail) || blockedDomains.includes(emailDomain)) {
+      setStatus('error');
+      setStatusMessage('Please enter an active email ID (e.g. yourname@gmail.com).');
+      return;
+    }
+
     setStatus('sending');
+    setStatusMessage('');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/nuhitag6@gmail.com', {
+      const response = await fetch('https://formspree.io/f/xlgqrowo', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -29,25 +54,37 @@ export default function Contact() {
         },
         body: JSON.stringify({
           name: formData.name,
-          email: formData.email,
+          email: trimmedEmail,
+          linkedin: formData.linkedin.trim() || 'Not provided',
           subject: formData.subject,
-          _subject: `Portfolio Inquiry: ${formData.subject}`,
           message: formData.message,
-          _template: 'table',
         }),
       });
 
-      const data = await response.json();
-      if (response.ok && (data.success === 'true' || data.success === true)) {
+      const data = await response.json().catch(() => ({}));
+      if (response.ok) {
         setStatus('sent');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setStatusMessage('Message sent to nuhitag6@gmail.com.');
+        setFormData({ name: '', email: '', linkedin: '', subject: '', message: '' });
       } else {
+        const msg =
+          Array.isArray(data?.errors) && data.errors.length > 0
+            ? data.errors.map((err) => err.message).join(', ')
+            : 'Could not deliver message automatically.';
         setStatus('error');
+        setStatusMessage(msg);
       }
     } catch {
       setStatus('error');
+      setStatusMessage('Network request was blocked or offline.');
     }
   };
+
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&to=nuhitag6@gmail.com&su=${encodeURIComponent(
+    formData.subject || 'Portfolio Inquiry'
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name}\nEmail: ${formData.email}\nLinkedIn: ${formData.linkedin || 'Not provided'}\n\n${formData.message}`
+  )}`;
 
   return (
     <section id="contact" className="py-20 border-t border-[#2c2623]/12 scroll-mt-16">
@@ -68,15 +105,26 @@ export default function Contact() {
 
           {/* Middle Contact Links: Email Icon + Email ID, LinkedIn Icon, GitHub Icon */}
           <div className="lg:col-span-4 lg:px-8 flex flex-col justify-center space-y-5">
-            <a
-              href="mailto:nuhitag6@gmail.com"
-              className="inline-flex items-center gap-3 text-sm font-medium text-[#2c2623] hover:text-[#1b4d3e] transition-colors group"
-            >
-              <span className="p-2.5 rounded border border-[#2c2623]/15 bg-white text-[#1b4d3e] shrink-0 group-hover:border-[#1b4d3e] transition-colors">
-                <Mail size={16} />
-              </span>
-              <span>nuhitag6@gmail.com</span>
-            </a>
+            <div className="flex items-center gap-2">
+              <a
+                href="mailto:nuhitag6@gmail.com"
+                className="inline-flex items-center gap-3 text-sm font-medium text-[#2c2623] hover:text-[#1b4d3e] transition-colors group"
+              >
+                <span className="p-2.5 rounded border border-[#2c2623]/15 bg-white text-[#1b4d3e] shrink-0 group-hover:border-[#1b4d3e] transition-colors">
+                  <Mail size={16} />
+                </span>
+                <span>nuhitag6@gmail.com</span>
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                title="Copy email"
+                className="p-1.5 rounded text-[#5c534b] hover:text-[#1b4d3e] hover:bg-[#e6efe9]/60 transition-colors cursor-pointer"
+              >
+                {copied ? <Check size={14} className="text-[#1b4d3e]" /> : <Copy size={14} />}
+              </button>
+            </div>
 
             <div className="flex items-center gap-3">
               <a
@@ -111,6 +159,7 @@ export default function Contact() {
           <div className="lg:col-span-4 lg:pl-8 flex flex-col">
             <button
               type="button"
+              aria-expanded={showForm}
               onClick={() => setShowForm((v) => !v)}
               className="w-full h-full min-h-[156px] border border-[#1b4d3e]/40 bg-white hover:bg-[#f3efe6] p-6 flex flex-col justify-between text-left transition-colors cursor-pointer"
             >
@@ -130,7 +179,7 @@ export default function Contact() {
         {showForm && (
           <div className="mt-8 matte-panel rounded-2xl p-6 sm:p-8">
             <form className="space-y-4" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-name" className="block text-xs font-medium text-[#5c534b] mb-1.5">
                     Name
@@ -147,7 +196,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <label htmlFor="contact-email" className="block text-xs font-medium text-[#5c534b] mb-1.5">
-                    Email
+                    Professional Email ID (e.g. @gmail.com)
                   </label>
                   <input
                     id="contact-email"
@@ -155,7 +204,20 @@ export default function Contact() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="you@example.com"
+                    placeholder="yourname@gmail.com"
+                    className="w-full px-3.5 py-2 rounded-md border border-[#2c2623]/15 bg-[#faf8f3] text-[#2c2623] placeholder-[#a89f94] text-sm focus:ring-1 focus:ring-[#1b4d3e] outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-linkedin" className="block text-xs font-medium text-[#5c534b] mb-1.5">
+                    LinkedIn ID (so I can connect)
+                  </label>
+                  <input
+                    id="contact-linkedin"
+                    type="text"
+                    value={formData.linkedin}
+                    onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
+                    placeholder="linkedin.com/in/your-id"
                     className="w-full px-3.5 py-2 rounded-md border border-[#2c2623]/15 bg-[#faf8f3] text-[#2c2623] placeholder-[#a89f94] text-sm focus:ring-1 focus:ring-[#1b4d3e] outline-none"
                   />
                 </div>
@@ -203,21 +265,22 @@ export default function Contact() {
                 {status === 'sent' && (
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1b4d3e]">
                     <CheckCircle2 size={15} />
-                    Message sent to nuhitag6@gmail.com.
+                    {statusMessage}
                   </span>
                 )}
 
                 {status === 'error' && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700">
+                  <span className="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-red-700">
                     <AlertCircle size={15} />
-                    Could not send directly right now —{' '}
+                    <span>{statusMessage}</span>
                     <a
-                      href={`mailto:nuhitag6@gmail.com?subject=${encodeURIComponent(formData.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}`}
-                      className="underline font-semibold"
+                      href={gmailComposeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-semibold text-[#1b4d3e]"
                     >
-                      click to email nuhitag6@gmail.com
+                      Send via Gmail
                     </a>
-                    .
                   </span>
                 )}
               </div>
